@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="card">
+        
+        <div class="search">
+            <input type="text" placeholder="Enter city name" spellcheck="false" autofocus>
+            <button><img src="image/search.png" alt=""></button>
+        </div>
+        <div class="error">
+            <p>Chhi spelling bhi ni aati</p>
+        </div>
+        <div class="cloud">
+            <img src="image/clouds.png" alt="">
+        </div>
+       <h1 id="temperature"></h1>
+       <h1 id="city">city</h1>
+       <div class="table">
+        <table>
+            <tr class="only">
+                <td>
+                   <img src="image/humidity.png" alt=""> <span id="humid"></span>
+
+                </td>
+                <td>
+                    <img src="image/wind.png" alt=""> <span id="speed"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>humidity</td>
+                <td>Wind speed</td>
+            </tr>
+        </table>
+       </div>
+       <pre id="lo">𝚙𝚘𝚠𝚎𝚛𝚎𝚍   𝚋𝚢   𝚜h𝚛ee</pre>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

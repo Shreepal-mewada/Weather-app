@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "poppins", sans-serif;
+  box-sizing: border-box;
+}
+body {
+  background: #222;
+}
+img, video { max-width: 100%; height: auto; }
+.card {
+  width: 90%;
+  max-width: 470px;
+  background: linear-gradient(135deg, #00feba, #5b548a);
+  border-radius: 20px;
+  color: #fff;
+  margin: 64px auto 0;
+  padding: 40px 35px ;
+  text-align: center;
+  animation: fadeUp 520ms ease-out both;
+}
+.search{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.search input{
+
+    border: 0;
+    outline: 0;
+    background: #ebfffc;
+    color: #555;
+    padding: 10px clamp(12px, 3vw, 20px);
+    height: clamp(40px, 7vw, 56px);
+    border-radius: 30px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 16px;
+    font-size: clamp(14px, 2.8vw, 18px);
+    transition: box-shadow 180ms ease, background-color 180ms ease;
+
+}
+.search input:focus{ box-shadow: 0 0 0 3px rgba(0, 254, 186, 0.35); }
+.search button{
+    border: 0;
+    outline: 0;
+    background: #ebfffc;
+    border-radius: 50%;
+    width: clamp(40px, 7vw, 56px);
+    height: clamp(40px, 7vw, 56px);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+
+}
+.search button img{
+  
+    width: clamp(12px, 3vw, 16px);
+}
+/* p{
+    font-size: 70px;
+} */
+table{
+  margin-top: 20px;
+  padding: 20px;
+  width: 100%;
+}
+.table img{
+  width: clamp(18px, 4vw, 25px);
+}
+.cloud img { max-width: 180px; width: 100%; height: auto; }
+h1{
+  font-size: clamp(24px, 8vw, 48px);
+}
+.only td{
+  font-size: 23px;
+}
+.cloud ,.table,#city,#temperature{
+  display: none;
+}
+.error{
+  text-align: left;
+  margin-left:10px ;
+  font-size: 14px;
+  margin-top: 10px;
+  display: none; 
+}
+#lo{
+  text-align: center;
+  margin-top:20px;
+  margin-left:0 ;
+  color: white;
+  text-shadow: 2px 2px 7px #000000;
+  font-size: clamp(10px, 3.2vw, 13px);
+  color: rgb(71, 57, 5);
+  white-space: normal; /* allow wrapping inside <pre> */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatCloud {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* Triggered utility class for reveal-on-show */
+.reveal { animation: fadeUp 480ms ease-out both; }
+
+.cloud img { animation: floatCloud 6s ease-in-out infinite; }
+
+.search button { transition: transform 180ms ease, box-shadow 180ms ease; }
+.search button:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.search button:active { transform: scale(0.98); }
+
+/* Temperature and city pop when updated */
+#temperature, #city { animation: popIn 360ms ease both; }
+
+.error.show { display: block; animation: slideDown 260ms ease-out both; }
+
+/* Ripple effect for button clicks */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  animation: ripple 600ms ease-out forwards;
+}
+
+@keyframes ripple {
+  from { opacity: 0.35; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(18); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .card { padding: 28px 24px; margin: 40px auto 0; }
+  .search input { height: 52px; font-size: 16px; }
+  .search button { width: 52px; height: 52px; }
+  h1 { font-size: 40px; }
+  .only td { font-size: 20px; }
+}
+
+@media (max-width: 520px) {
+  .card { width: 92%; padding: 24px 18px; margin: 28px auto 0; }
+  .search { gap: 8px; flex-wrap: nowrap; }
+  .search input { flex: 1 1 auto; margin-right: 8px; padding: 10px 14px; height: 46px; font-size: 15px; }
+  .search button { width: 46px; height: 46px; margin-top: 0; }
+  h1 { font-size: 34px; }
+  .table img { width: 22px; }
+  .only td { font-size: 18px; }
+  /* Stack the table rows for narrow screens */
+  table { padding: 10px 0; }
+  table tr { display: grid; grid-template-columns: 1fr; row-gap: 8px; }
+  table td { padding: 6px 0; }
+}
+
+/* Very small devices */
+@media (max-width: 360px) {
+  h1 { font-size: 28px; }
+  .only td { font-size: 16px; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
